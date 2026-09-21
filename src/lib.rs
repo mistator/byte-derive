@@ -654,7 +654,7 @@ impl Field {
             Type::Path(ty) => {
                 if path_ends_with(&ty.path, "Option") {
                     self.read_option(&ty.path)
-                } else if path_ends_with(&ty.path, "Vec") {
+                } else if path_ends_with(&ty.path, "Vec") || path_ends_with(&ty.path, "HashSet") {
                     self.read_vec(&ty.path)
                 } else {
                     quote!(let #ident = bytes.read_with::<#ty>(offset, #ctx)?;)
@@ -852,7 +852,7 @@ impl Field {
             Type::Path(ty) => {
                 if path_ends_with(&ty.path, "Option") {
                     self.write_option(&ty, &slf, is_ref)
-                } else if path_ends_with(&ty.path, "Vec") {
+                } else if path_ends_with(&ty.path, "Vec") || path_ends_with(&ty.path, "HashSet") {
                     self.write_vec(&ty, &slf)
                 } else {
                     self.write_field(&slf, &ctx, is_enum)
